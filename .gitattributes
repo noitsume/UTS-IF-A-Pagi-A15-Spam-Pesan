@@ -1,1 +1,6 @@
-/data/*.csv -text
+# Jaga CSV mentah dan hasil split agar tidak mengalami konversi akhir baris (LF/CRLF)
+# sehingga pemeriksaan SHA-256 tetap cocok lintas sistem operasi.
+*.csv binary
+*.joblib binary
+*.png binary
+*.pdf binary

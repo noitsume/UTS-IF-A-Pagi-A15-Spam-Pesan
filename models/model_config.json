@@ -1,0 +1,16 @@
+{
+  "model": "LinearSVC",
+  "config": "F2",
+  "params": {
+    "C": 0.25
+  },
+  "train_rows": 46298,
+  "selection": "original validation macro-F1, then fewer false positives, then name",
+  "decision": "predict",
+  "sha256": "d1bb6ea86b886099567cf071e8292b301b641d861f21d01ab47e4b9a83484e9a",
+  "hash_controls": {
+    "F2": "173d89ab9c016974c7c080ade8c41a7664faf2672188b2aad8475d72fa3862a2",
+    "F0": "a4bef624694df237472f099c92cb3e5e5799ad00803227fb77c189a3e183e8b5",
+    "F1": "de6ac8466f98c8b8b4467dc152760e00f964b48fab56782d12fb2aa805c73462"
+  }
+}
