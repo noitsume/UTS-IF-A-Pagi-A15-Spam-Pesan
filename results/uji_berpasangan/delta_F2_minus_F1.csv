@@ -1,0 +1,10 @@
+kondisi,model,fp,fn,salah,macro_f1
+asli,LightGBM,-4,-13,-17,0.0017969960400417984
+asli,LinearSVC,-5,-3,-8,0.0008436723370872645
+asli,LogisticRegression,-7,-1,-8,0.000842282329413413
+berat,LightGBM,156,-211,-55,0.006231143939139372
+berat,LinearSVC,101,-133,-32,0.0035664781489199715
+berat,LogisticRegression,78,-158,-80,0.008670853764644049
+rendah,LightGBM,60,-44,16,-0.001633923519678504
+rendah,LinearSVC,35,-34,1,-8.090308901775867e-05
+rendah,LogisticRegression,15,-36,-21,0.0022335874993362204

@@ -1,0 +1,9 @@
+model,perlakuan,bobot,delta_objektif
+LinearSVC,balik tanda,-0.5691704982520612,19.732149582763668
+LinearSVC,nol,0.0,4.976910760559917
+LinearSVC,hasil fit,0.5691704982520612,0.0
+LinearSVC,dua kali,1.1383409965041225,5.018746560217096
+LogisticRegression,balik tanda,-2.781893730163574,14.311925613588983
+LogisticRegression,nol,0.0,2.947796105974817
+LogisticRegression,hasil fit,2.781893730163574,0.0
+LogisticRegression,dua kali,5.563787460327148,7.172406224118049

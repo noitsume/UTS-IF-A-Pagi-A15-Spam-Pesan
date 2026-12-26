@@ -1,0 +1,10 @@
+kondisi,hanya_benar,n,ham,spam
+asli,LinearSVC,1,0,1
+asli,LogisticRegression,1,0,1
+asli,LightGBM,17,5,12
+rendah,LinearSVC,1,1,0
+rendah,LogisticRegression,7,7,0
+rendah,LightGBM,25,19,6
+berat,LinearSVC,1,0,1
+berat,LogisticRegression,9,9,0
+berat,LightGBM,56,45,11

@@ -1,13 +1,6 @@
-# Data A15
+# Data SuperSMS
 
-| Lokasi | Isi |
-| --- | --- |
-| [raw](raw/) | Super SMS Dataset dan pembagian awal yang dipakai UTS. Dua CSV ini diperiksa dengan SHA-256. |
-| [processed](processed/) | Satu manifest final dan tiga daftar ID yang dikeluarkan. Seluruhnya dibuat ulang oleh notebook 01. |
-| [external](external/) | Model SVM asli UTS, parameter, ID bagian data, prediksi validasi dan tujuh contoh manual untuk verifikasi. |
-
-`id_baris` adalah posisi data mulai dari nol sebelum pembersihan. Label 0 adalah ham dan 1 spam. ID tidak dinomori ulang. Gunakan `keep_default_na=False` saat membaca teks dan kunci pola.
-
-[Audit ID](processed/baris_dikeluarkan.csv) · [Pola lintas bagian](processed/pola_lintas_split_dikeluarkan.csv) · [Irisan akibat normalisasi](processed/karantina_normalisasi.csv) · [Manifest](processed/pembagian_data.csv)
-
-Gangguan sintetis tidak masuk train atau validasi dan tidak menimpa CSV. Fungsi [variants](../src/robustness.py) membangkitkannya dari satu SMS, ID dan seed. [Checksum tiap kondisi](../results/evaluation/stress_inputs.csv) dan [prediksi per SMS](../results/evaluation/stress_predictions.csv) tersedia untuk pemeriksaan. Dataset berisi pesan yang bisa memuat URL, nomor atau data pribadi. Perlakukan tautan sebagai teks pasif dan pilih contoh tanpa informasi pribadi saat presentasi.
+- raw/super_sms_dataset.csv dan raw/pembagian_awal.csv identik dengan berkas UTS. ID dimulai dari nol. Pembagian awal dibaca dari CSV UTS yang disertakan, tanpa pengacakan ulang.
+- external/uts berisi artefak historis. Baca [asal berkas](external/README.md) dan [audit data](../docs/dataset_description.md).
+- processed/pembagian_data.csv menyimpan pembagian final. Tiga tabel lain melacak ID yang keluar. Folder processed/uji_berpasangan memuat [asli](processed/uji_berpasangan/asli.csv), [rendah](processed/uji_berpasangan/rendah.csv) dan [berat](processed/uji_berpasangan/berat.csv) dengan label dan ID yang sama.
+- Semua versi test memakai teks pascapembersihan sebagai kondisi asli. Sumber mentah dapat dilihat kembali melalui posisi id_baris. Jangan mengikuti tautan atau nomor kontak dalam SMS.

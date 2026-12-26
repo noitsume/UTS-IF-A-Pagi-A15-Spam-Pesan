@@ -1,0 +1,1 @@
+Hasil notebook 09 berada di satu folder [uji berpasangan](../uji_berpasangan/). Lihat [metrik semua ID](../uji_berpasangan/hasil_semua.csv), [prediksi per ID](../uji_berpasangan/prediksi.csv) dan [rekonstruksi skor](../uji_berpasangan/skor_f2.csv).

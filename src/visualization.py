@@ -1,12 +1,11 @@
 """Grafik Matplotlib untuk data latih dan hasil evaluasi pada konfigurasi terpilih."""
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch, Rectangle
+from matplotlib.patches import Rectangle
 
 MODELS = ("LinearSVC", "LightGBM", "LogisticRegression")
 COLORS = ("#1A3D67", "#00786F", "#AC5816")
 CLASSES = ("Ham", "Spam")
-CONDITIONS = {"digit": "Angka", "swap": "Tukar huruf", "dot": "Sisipan titik", "mixed": "Campuran"}
 TEXT = "#152637"
 STYLE = {
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": TEXT,
@@ -112,35 +111,39 @@ def original_figure(scores, path):
     save(fig, path)
 
 
-@plt.rc_context(STYLE)
-def stress_figure(summary, path):
-    """Tampilkan rata-rata FN dan FP per pengulangan dengan skala batang yang sama."""
-    rows = summary.set_index(["condition", "model"], verify_integrity=True)
-    fig, panel, text = _canvas(198)
-    panels = (
-        ("fn", "Spam lolos (FN)", 63, 112, 25),
-        ("fp", "Ham salah blokir (FP)", 202, 207, 50),
-    )
-    # Lebar panel sebanding dengan batas sumbu agar satu SMS sama panjang di kedua panel.
-    # Sisakan ruang untuk label nilai jika rentang kesalahan berubah.
-    zoom = max(1, *(1.12 * rows[metric].max() / limit for metric, _, _, limit, _ in panels))
-    for metric, heading, x, limit, step in panels:
-        width = limit * 1.075
-        ax = panel(x, 37, width, 140)
-        text(x + width / 2, 189, heading, 10, "bold")
-        ax.set(xlim=(0, limit * zoom), ylim=(len(CONDITIONS) - 0.53, -0.47))
-        ax.set_xticks(range(0, int(limit * zoom) + 1, step * round(zoom)))
-        labels = list(CONDITIONS.values()) if metric == "fn" else [""] * len(CONDITIONS)
-        ax.set_yticks(range(len(CONDITIONS)), labels)
-        ax.tick_params(axis="y", labelsize=8.7, pad=5)
-        ax.grid(axis="x")
-        for idx, (model, color) in enumerate(zip(MODELS, COLORS)):
-            values = [rows.loc[(condition, model), metric] for condition in CONDITIONS]
-            positions = [i + (idx - 1) * 0.282 for i in range(len(CONDITIONS))]
-            bars = ax.barh(positions, values, height=0.218, color=color)
-            ax.bar_label(bars, labels=[_decimal(v) for v in values], padding=3, fontsize=8.3,
-                         color=TEXT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.1})
-    fig.legend([Patch(color=c) for c in COLORS], MODELS, frameon=False, ncol=3,
-               loc="lower center", bbox_to_anchor=(0.5, 0), fontsize=9,
-               handlelength=1.45, handletextpad=0.55, columnspacing=2.2, borderaxespad=0.15)
-    save(fig, path)
+
+
+
+def pipeline(path):
+    """Diagram alir Matplotlib. Dua tahap kiri belajar dan memilih, bagian kanan menilai."""
+    cols = [
+        ("01   Persiapan", "#183E62", [
+            ("SuperSMS", "Baca teks dan label\nBeri ID dari posisi baris"),
+            ("Pembersihan", "Periksa duplikat, pola\ndan benturan normalisasi"),
+            ("Pembagian", "Pisahkan train, validasi\ndan test seperti di UTS")]),
+        ("02   Pelatihan & seleksi", "#00786F", [
+            ("Fitur bersama", "Fit pada train, pilih F0–F2\ndi validasi asli"),
+            ("Tuning", "Tiga fold di dalam train\nPilih C atau batas daun"),
+            ("Model akhir", "Fit ulang, pilih lewat validasi\nKunci ketiga kandidat")]),
+        ("03   Evaluasi", "#A74A1E", [
+            ("Test asli", "Transformasi dan prediksi\nTanpa pelatihan ulang"),
+            ("Dua salinan test", "Rendah dan berat\nPertahankan ID dan label"),
+            ("Penjelasan", "Hitung FP, FN dan Macro-F1\nTelusuri skor tiap SMS")])]
+    fig, ax = plt.subplots(figsize=(13.6,5.7))
+    fig.subplots_adjust(left=.01,right=.99,top=.98,bottom=.02)
+    ax.set(xlim=(0,3),ylim=(0,3.8))
+    ax.axis("off")
+    for i,(head,color,items) in enumerate(cols):
+        x = i+.055
+        ax.text(x,3.45,head,fontsize=16,color=color,weight="bold")
+        ax.plot([x,x+.865],[3.32]*2,color=color,lw=2)
+        for k,(title,desc) in enumerate(items):
+            y = 3.0-k*1.01
+            ax.text(x,y,title,color=TEXT,fontsize=14,weight="bold")
+            ax.text(x,y-.12,desc,va="top",color="#374D60",fontsize=12.8,linespacing=1.28)
+            if k<2:
+                ax.text(x,y-.75,"↓",color=color,fontsize=15,weight="bold")
+        if i!=2:
+            ax.text(i+.98,3.48,"→",fontsize=18,color=TEXT,ha="center",va="center")
+    fig.savefig(path,dpi=175,bbox_inches="tight",facecolor="white")
+    plt.close(fig)

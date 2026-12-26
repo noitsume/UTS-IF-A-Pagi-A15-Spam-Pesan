@@ -2,16 +2,44 @@
   "project_id": "A15",
   "seed": 42,
   "folds": 3,
-  "feature_sets": ["F0", "F1", "F2"],
+  "feature_sets": [
+    "F0",
+    "F1",
+    "F2"
+  ],
   "initial": {
-    "LinearSVC": {"C": 1.0},
-    "LogisticRegression": {"C": 1.0},
-    "LightGBM": {"num_leaves": 31}
+    "LinearSVC": {
+      "C": 1
+    },
+    "LogisticRegression": {
+      "C": 1
+    },
+    "LightGBM": {
+      "num_leaves": 31
+    }
   },
   "grid": {
-    "LinearSVC": {"C": [1.0, 0.25, 4.0]},
-    "LogisticRegression": {"C": [1.0, 0.25, 4.0]},
-    "LightGBM": {"num_leaves": [31, 15, 63]}
+    "LinearSVC": {
+      "C": [
+        1,
+        0.25,
+        4
+      ]
+    },
+    "LogisticRegression": {
+      "C": [
+        1,
+        0.25,
+        4
+      ]
+    },
+    "LightGBM": {
+      "num_leaves": [
+        31,
+        15,
+        63
+      ]
+    }
   },
   "lightgbm_fixed": {
     "n_estimators": 100,
@@ -29,9 +57,13 @@
   "model_selection": "original validation macro-F1, then fewer false positives, then name",
   "decision": "predict",
   "permutation_repeats": 3,
-  "stress": {
-    "seeds": [1042, 2042, 3042],
-    "word_probability": 0.6,
-    "conditions": ["digit", "swap", "dot", "mixed"]
+  "paired": {
+    "seed": 42,
+    "conditions": [
+      "asli",
+      "rendah",
+      "berat"
+    ],
+    "rule": "src/uji_berpasangan.py::variants"
   }
 }

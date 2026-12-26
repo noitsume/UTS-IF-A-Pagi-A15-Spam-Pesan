@@ -30,13 +30,3 @@ Kesamaan makna antar-SMS masih mungkin terjadi. Test telah dinilai pada iterasi 
 ![Gambar 1. Jumlah SMS dan panjang pesan pada train](../results/figures/01_eda.png)
 
 Pada train, panjang rata-rata spam mencapai 142,33 karakter dengan 2,64 digit. Ham rata-rata memuat 65,62 karakter dengan 0,30 digit. [Statistik lengkap](../results/tables/02_eda_train.csv) memotivasi sepuluh ciri tambahan. Ciri itu meliputi panjang karakter, jumlah kata, rasio kapital terhadap huruf, banyak digit dan rasionya terhadap karakter, banyak token campuran, indikator URL, indikator mata uang atau persen, jumlah tanda seru serta tanda tanya.
-
-## Indikasi bentuk ejaan pada pesan asli
-
-[Aturan indikator](../src/robustness.py) tidak memakai label dan tidak mengubah teks yang masuk ke model. Untuk pemeriksaan bentuk saja, URL web dan email diabaikan. Tandai SMS bila ditemukan setidaknya satu dari berikut.
-
-- Token campuran yang akan diubah oleh normalisasi angka dan huruf. Token harus mengandung minimal dua huruf, minimal 40% huruf dan hanya digit yang dikenali. Angka murni, ordinal serta satuan umum dilindungi.
-- Setidaknya tiga huruf tunggal dipisahkan titik, bintang, garis bawah atau tanda hubung.
-- Setidaknya tiga huruf tunggal dipisahkan spasi.
-
-Terdapat 2.118 baris berindikasi dari 67.010 baris mentah. [Penanda test](../results/evaluation/original_flags.csv) mencakup 303 dari 10.032 pesan, yaitu 233 spam dan 70 ham. Kelompok sisanya memuat 3.612 spam dan 6.117 ham. Kategori penanda dapat tumpang tindih. Angka tersebut adalah hitungan pola otomatis. Kode produk dan singkatan dapat terjaring, sedangkan salah ketik bisa luput. Proporsi spam kedua kelompok berbeda, sehingga selisih akurasi kedua subset tidak membuktikan dampak penyamaran.

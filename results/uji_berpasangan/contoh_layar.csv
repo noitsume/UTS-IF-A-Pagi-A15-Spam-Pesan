@@ -1,0 +1,10 @@
+﻿kondisi,hanya_benar,id_baris,label,asli,masukan,LinearSVC,LogisticRegression,LightGBM
+asli,LightGBM,35,1,The census be a survey about all the household in England and Wales Census Day be Sunday XX March,The census be a survey about all the household in England and Wales Census Day be Sunday XX March,0,0,1
+asli,LinearSVC,57590,1,mohd warisrising sun apartment flat new hyderabad lucknow,mohd warisrising sun apartment flat new hyderabad lucknow,1,0,0
+asli,LogisticRegression,27052,1,"""Your interview went well. We need your birthdate and full address to proceed with the hiring process.""","""Your interview went well. We need your birthdate and full address to proceed with the hiring process.""",0,1,0
+berat,LightGBM,1305,0,There are some in the Sports Complex par I guess you need safarish for that,T-h3ree arr.3 ssom.3 in the 5ppor*ts C0mpl.eex p4_rr I gu3-sss you need sa*far1shh for 7_hatt,1,1,0
+berat,LinearSVC,57590,1,mohd warisrising sun apartment flat new hyderabad lucknow,m_0hdd war1sriss*ing 5-unn apartment flat n.3ww hydee*r4bad lluckn0_w,1,0,0
+rendah,LightGBM,1851,0,ambrish pl get collected cheques from office,ammbr1sh pl gge7 collected cheques from office,1,1,0
+rendah,LogisticRegression,7198,0,Just because youÂ’re taking a break from your office..and your salary will be deducted.:-(,Juss7 because youÂ’re taking a break ffr0m your ooff1ce..and your 5aalary w1lll be deducted.:-(,1,0,1
+rendah,LinearSVC,8907,0,Happy New Year to All of you. may you experience Peace and Joy and God's Graces in your life and that of your family. From our HOME to YOURS.,H4ppyy NN3w Y3aar to 4lll of you. may y0uu exper1encee Peace 4ndd Joy and God's Graces in your life 4ndd that of your family. From our HOME to YOURS.,0,1,1
+berat,LogisticRegression,20217,0,"SMSCASTLE Truth of Today's Human Life:-): ""The human lose their health to make money"" & ""Then lose their money to Restore health""","SM5_CASSTLE 7rut.hh of Today's Human Lii-f3:-): ""The h*umm4n l*0sse tth.3ir h.eall7h to mm-4ke money"" & ""Then lo5-ee 7heei.r moon3*y to Restt_0re health""",1,0,1

@@ -8,7 +8,7 @@
       "C": 0.25
     },
     "LogisticRegression": {
-      "C": 4.0
+      "C": 4
     }
   }
 }

@@ -1,0 +1,9 @@
+01_data_understanding.ipynb | OK | 9.8 s
+02_eda.ipynb | OK | 5.7 s
+03_preprocessing.ipynb | OK | 7.1 s
+04_baseline_model.ipynb | OK | 27.5 s
+05_candidate_models.ipynb | OK | 3.4 s
+06_advanced_experiments.ipynb | OK | 57.7 s
+07_hyperparameter_tuning.ipynb | OK | 127.0 s
+08_model_comparison.ipynb | OK | 80.4 s
+09_final_model_evaluation.ipynb | OK | 59.3 s

@@ -1,0 +1,10 @@
+kondisi,model_A,model_B,selisih_FP_A_minus_B,selisih_FN_A_minus_B,hanya_A_benar,hanya_B_benar,keduanya_salah,keduanya_benar
+asli,LinearSVC,LogisticRegression,-2,1,6,5,46,9975
+asli,LinearSVC,LightGBM,-11,-1,33,21,30,9948
+asli,LogisticRegression,LightGBM,-9,-2,33,22,30,9947
+rendah,LinearSVC,LogisticRegression,10,-3,8,15,54,9955
+rendah,LinearSVC,LightGBM,-32,-4,69,33,36,9894
+rendah,LogisticRegression,LightGBM,-42,-1,75,32,30,9895
+berat,LinearSVC,LogisticRegression,18,-10,18,26,111,9877
+berat,LinearSVC,LightGBM,-54,2,125,73,64,9770
+berat,LogisticRegression,LightGBM,-72,12,133,73,56,9770

@@ -1,58 +1,31 @@
-# Menjalankan eksperimen A15
+# Reproduksi A15
 
-## Demo saat presentasi
-
-Unduh [demo.html](../results/demo.html) lalu buka di browser. Berkas dapat digunakan offline tanpa server atau instalasi. Bagian awal menampilkan dua ejaan promosi yang dipakai pada UTS. Buka rincian untuk melihat seluruh tujuh contoh. Pilih nama model UAS pada tabel untuk melihat perhitungan. Kondisi asli dengan atau tanpa indikasi ejaan hanya tersedia pada fitur utama. Untuk gangguan sintetis, pilih F0/F1/F2 dan satu seed atau rata-rata tiga pengulangan.
-
-## Lingkungan eksperimen
-
-Gunakan terminal pada folder yang memuat README.md. Contoh memakai Python 3.12 64-bit dan PowerShell. Pada Linux atau macOS gunakan `.venv/bin/python`.
+Ekstrak paket sepenuhnya. Dari folder yang berisi requirements.txt, pakai Python 3.12. Contoh PowerShell berikut membuat lingkungan terpisah.
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Bila memakai uv, gunakan `uv venv --python 3.12 .venv` diikuti `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`. Lingkungan yang sudah siap dapat langsung digunakan. [Versi dan catatan waktu](environment.txt).
-
-## Periksa satu keputusan
-
-```powershell
-.\.venv\Scripts\python.exe reproducibility/demo.py
-.\.venv\Scripts\python.exe reproducibility/demo.py --subset flag
-.\.venv\Scripts\python.exe reproducibility/demo.py --config F2 --condition dot --seed 1042 --id 25801
-.\.venv\Scripts\python.exe reproducibility/demo.py --config F2 --condition dot --seed 1042 --id 14044
-```
-
-Demo menghitung dari prediksi CSV. `--id` memanggil kembali generator untuk ID tersebut. Pilihan kondisi adalah original, digit, swap, dot dan mixed. Gunakan seed 1042, 2042 atau 3042. Gunakan `--subset clear` untuk pesan yang tidak memenuhi aturan indikator pada teks asli.
-
-## Verifikasi cepat
-
-```powershell
-.\.venv\Scripts\python.exe reproducibility/run_all.py --verify
-```
-
-Periksa model UTS asli, kecocokan setiap prediksi validasi, masukan bersama untuk 12 uji UTS, skor 27 pelatihan CV dari prediksi per ID, cakupan seluruh ID mentah dan test, kebocoran, pemilihan fitur, parameter, pemenang, prediksi hasil pemuatan ulang ketiga kandidat pada test asli, rincian kesalahan dan metrik dari 108 kombinasi pendukung. Verifikasi membaca prediksi gangguan yang tersimpan. Untuk sisipan titik, pemeriksaan juga mencocokkan kelompok spam semula tertangkap, hitungan pemulihan, penjumlahan bobot SVM dan nilai daun LightGBM pada dua contoh. Untuk menjalankan kembali inferensi sintetis dari model, gunakan notebook 09 setelah 01–08 atau jalankan semua tahap.
-
-## Eksekusi lengkap
-
-```powershell
 .\.venv\Scripts\python.exe reproducibility/run_all.py
 ```
 
-Perintah ini menjalankan notebook 01–09, memeriksa hasil dan memperbarui demo. Notebook, berkas kontrol, model dan hasil eksperimen lokal akan ditulis ulang. Pilih kernel dari .venv bila menjalankan notebook secara manual. Jalankan berurutan dan gunakan `python reproducibility/export_demo.py` di lingkungan yang sama untuk memperbarui HTML dari CSV setelah run manual.
+Runner menjalankan sembilan notebook berurutan, menulis ulang hasil, memeriksa semua keputusan dan membuat Demo_A15.html. Eksekusi dapat memerlukan beberapa menit. Lihat eksekusi.txt untuk waktu per notebook dari run yang disertakan. Pastikan ada ruang disk dan memori. Jangan gunakan flag -O karena akan menonaktifkan pemeriksaan assert.
 
-| Tahap | Hasil yang dapat diperiksa |
-| --- | --- |
-| 01–03 | [Validasi dan contoh UTS](../experiments/baseline/uts_examples.csv), [audit pembersihan, EDA dan pembagian](../results/tables/) |
-| 04–05 | [Prediksi tiga kandidat F0](../experiments/baseline/f0_predictions.csv) |
-| 06 | [F0–F2 dan pemilihan fitur bersama](../experiments/feature_experiments/) |
-| 07 | [Skor tiap fold](../experiments/hyperparameter_tuning/fold_metrics.csv), [prediksi per ID](../experiments/hyperparameter_tuning/fold_ids.csv) dan [grid](../experiments/hyperparameter_tuning/grid.csv) |
-| 08 | [Peringkat dan kontrol beku](../experiments/model_comparison/) serta [keputusan akhir](../models/model_config.json) |
-| 09 | [Akurasi UTS dan UAS](../results/tables/uts_uas_accuracy_pct.csv), [hasil asli dan sintetis](../results/evaluation/), [daftar salah](../results/error_analysis/), [pengacakan fitur](../results/tables/permutation.csv) dan [diagnosis titik](../results/evaluation/dot_diagnostics/README.md) |
+- Untuk audit tanpa fit, jalankan `python reproducibility/run_all.py --verify` dengan interpreter lingkungan tersebut.
+- Untuk menjalankan hanya notebook terakhir setelah 01–08, pakai `python reproducibility/run_all.py --last`.
+- Untuk menjalankan manual, pilih kernel Python dari lingkungan di atas dan jalankan semua sel notebook berurutan. Notebook 09 memerlukan artefak 01–08. Menjalankan ulang sel “Ubah ID” hanya membaca model. Untuk merakit demo setelah eksekusi manual jalankan `python reproducibility/demo.py`.
+- Pembuatan ulang PDF bersifat opsional. Skrip `python reproducibility/laporan.py` memakai ReportLab 4.4.9 dan font Calibri serta Consolas di Windows. Gunakan lingkungan pelaporan tersendiri dengan ReportLab terpasang. Tata letak alternatif menggunakan font dari Matplotlib dan perlu diperiksa ulang. PDF merujuk pada hasil run ini. Bila data atau peringkat berubah, perbarui juga interpretasi naratif.
+- Jangan memuat model joblib dari sumber yang tidak tepercaya. Pemeriksaan hash di sini mencocokkan artefak paket. Teks SMS dapat berisi link atau karakter yang dibaca sebagai rumus oleh aplikasi tabel. Gunakan pembaca CSV sebagai teks dan jangan buka tautan dalam SMS.
 
-## Mengulang hanya evaluasi dan diagnosis
+## Bukti per tahap
 
-Jika data olahan, arsip dan contoh dari tahap 01 serta tiga berkas kontrol dari tahap 08 masih tersedia, buka [notebook 09](../notebooks/09_final_model_evaluation.ipynb) di lingkungan proyek dan jalankan seluruh sel berurutan. Tahap ini tidak melatih model. Bagian akhir notebook menghasilkan [sepuluh CSV](../results/evaluation/dot_diagnostics/) termasuk delapan kombinasi blok, skor dua contoh dan uji pemulihan fitur. Hitungan pada Tabel 16 bagian kedua menjumlahkan tiga pengulangan. Gunakan `--verify` setelahnya. Ekspor demo ke `results/demo.html` tetap membiarkan folder laporan kosong.
+| Tahap | Berkas yang bisa dihitung ulang |
+|---|---|
+| 01–03 | data/raw, data/processed, results/tables, experiments/baseline/uts_validation_predictions.csv |
+| 04–06 | experiments/baseline/f0_predictions.csv, experiments/feature_experiments/predictions.csv dan feature_ranking.csv |
+| 07 | experiments/hyperparameter_tuning/fold_ids.csv, fold_metrics.csv, grid.csv, best.json |
+| 08 | experiments/model_comparison/validation_predictions.csv dan ranking.csv, models/model_config.json |
+| 09 | data/processed/uji_berpasangan untuk tiga input, results/uji_berpasangan untuk seluruh hasil |
 
-Sumber dan pembagian data memiliki checksum. Simpan CSV tanpa mengubah enkode atau akhir baris. Gunakan hanya model joblib tepercaya. Tiga berkas kontrol masing-masing memuat transformasi fitur dan tiga algoritma untuk membandingkan F0–F2 pada parameter tetap. Model final siap pakai terpisah di `models/final_model/final_model.joblib`.
+Di results/uji_berpasangan, prediksi.csv berisi 30.096 baris dan 10 keputusan per baris termasuk kontrol serta arsip UTS. skor_f2.csv merinci skor tiga kandidat. Kolom angka merupakan bagian dari leksikal sehingga tidak boleh dijumlahkan lagi. jejak_*.csv memuat contoh lengkap. Gunakan fungsi telusuri di src/jejak.py melalui notebook untuk ID test lain. Tabel biaya_bobot_free.csv menghitung perubahan biaya sesudah fit dengan semua bobot lain tetap.
+
+Kode audit membaca kembali file CSV dan memeriksa prediksi model tersimpan. CSV dicocokkan menurut ID dan kondisi. Perbedaan pembulatan kecil dapat terjadi antara mesin atau versi pustaka. Hash model biner bisa berubah saat serialisasi meskipun prediksi sama.
